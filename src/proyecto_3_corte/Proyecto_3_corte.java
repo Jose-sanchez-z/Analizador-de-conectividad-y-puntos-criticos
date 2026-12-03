@@ -4,6 +4,8 @@
  */
 package proyecto_3_corte;
 
+import com.formdev.flatlaf.FlatLightLaf;
+
 /**
  *
  * @author joses
@@ -14,7 +16,8 @@ public class Proyecto_3_corte {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        JFrameGrafosAgenteViajero ventana = new JFrameGrafosAgenteViajero();
+         FlatLightLaf.setup();
+        JFrameGrafosConexosPuntosPuentes ventana = new JFrameGrafosConexosPuntosPuentes();
         ventana.setVisible(true);
     }
 

@@ -10,9 +10,7 @@ import java.util.StringJoiner;
 public final class EstadoConectividad {
     private final String descripcion;
 
-    public EstadoConectividad(boolean conexa, int cantidadV, int cantidadA,
-            ArrayList<ArrayList<Vertice>> componentes,
-            ArrayList<Vertice> puntosCorte, ArrayList<Arista> puentes) {
+    public EstadoConectividad(boolean conexa, int cantidadV, int cantidadA,ArrayList<ArrayList<Vertice>> componentes,ArrayList<Vertice> puntosCorte, ArrayList<Arista> puentes) {
         descripcion = "Estado general: " + (conexa ? "Conexa" : "Disconexa")
                 + "\n|V| = " + cantidadV + "    |A| = " + cantidadA
                 + "\n" + muestraComponentes(componentes)
@@ -26,8 +24,7 @@ public final class EstadoConectividad {
     }
 
     public static String muestraComponentes(ArrayList<ArrayList<Vertice>> componentes) {
-        StringBuilder texto = new StringBuilder("Componentes conexos: ")
-                .append(componentes.size());
+        StringBuilder texto = new StringBuilder("Componentes conexos: ").append(componentes.size());
         for (int i = 0; i < componentes.size(); i++) {
             texto.append("\n  ").append(i + 1).append(". { ")
                     .append(nombresVertices(componentes.get(i))).append(" }");

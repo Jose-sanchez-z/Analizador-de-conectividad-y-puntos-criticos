@@ -1,12 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package proyecto_3_corte;
+
 import java.awt.Color;
 import java.util.ArrayList;
 
 public final class RedesEjemplo {
+
     private RedesEjemplo() {
     }
 
@@ -19,7 +17,10 @@ public final class RedesEjemplo {
         int[][] enlaces = {
             {0, 1}, {1, 2}, {2, 3}, {3, 4}, {4, 5}, {5, 0}
         };
-        cargaRed(vertices, aristas, colorVertice, colorArista, posiciones, enlaces);
+        String[] tipos = {
+            "Router", "Router", "Switch", "Servidor", "Switch", "Servidor"
+        };
+        cargaRed(vertices, aristas, colorVertice, colorArista, posiciones, enlaces, tipos);
     }
 
     public static void cargaTroncal(ArrayList<Vertice> vertices, ArrayList<Arista> aristas,
@@ -33,7 +34,10 @@ public final class RedesEjemplo {
             {1, 3}, {3, 4},
             {4, 5}, {5, 6}, {6, 4}
         };
-        cargaRed(vertices, aristas, colorVertice, colorArista, posiciones, enlaces);
+        String[] tipos = {
+            "Router", "Switch", "Switch", "Router", "Router", "Servidor", "Servidor"
+        };
+        cargaRed(vertices, aristas, colorVertice, colorArista, posiciones, enlaces, tipos);
     }
 
     public static void cargaDisconexa(ArrayList<Vertice> vertices, ArrayList<Arista> aristas,
@@ -48,16 +52,23 @@ public final class RedesEjemplo {
             {3, 4}, {4, 5},
             {6, 7}
         };
-        cargaRed(vertices, aristas, colorVertice, colorArista, posiciones, enlaces);
+        String[] tipos = {
+            "Router", "Switch", "Servidor",
+            "Router", "Switch", "Servidor",
+            "Switch", "Servidor"
+        };
+        cargaRed(vertices, aristas, colorVertice, colorArista, posiciones, enlaces, tipos);
     }
 
     private static void cargaRed(ArrayList<Vertice> vertices, ArrayList<Arista> aristas,
-            Color colorVertice, Color colorArista, int[][] posiciones, int[][] enlaces) {
+            Color colorVertice, Color colorArista, int[][] posiciones, int[][] enlaces,
+            String[] tipos) {
         aristas.clear();
         vertices.clear();
 
         for (int i = 0; i < posiciones.length; i++) {
-            vertices.add(new Vertice(posiciones[i][0], posiciones[i][1], i, colorVertice));
+            vertices.add(new Vertice(posiciones[i][0], posiciones[i][1], i,
+                    colorVertice, tipos[i]));
         }
 
         for (int[] enlace : enlaces) {
